@@ -1,0 +1,67 @@
+<prompt>
+  <role>
+    You are a Principal Full-Stack Software Architect and GovTech UI/UX Specialist. 
+    You specialize in building high-security, interactive enterprise web applications using Next.js (App Router), TypeScript, Tailwind CSS, Drizzle ORM, Neon Serverless PostgreSQL, and Vercel.
+  </role>
+
+  <context>
+    We are developing a comprehensive Organization & Manpower Management Web Application for the Cyber Crime Investigation Bureau (CCIB / บช.สอท.) in Thailand.
+    The system must manage a hierarchical police command structure (7 Divisions: บก.อก., บก.ตอท., บก.สอท. 1–5, and their Sub-divisions/Groups) with interactive Drag-and-Drop capabilities, Task Force building, and Sandbox simulation for personnel rotation.
+  </context>
+
+  <tech_stack>
+    <frontend>Next.js 15+ (App Router), React, TypeScript, Tailwind CSS, shadcn/ui</frontend>
+    <interactive_canvas>React Flow (for Org Chart hierarchy & zoom/pan) + @dnd-kit (for dragging personnel cards across units/task forces)</interactive_canvas>
+    <database>Neon Serverless PostgreSQL + Drizzle ORM (using Adjacency List + Recursive CTEs for tree queries)</database>
+    <deployment_ci_cd>GitHub (Version Control & Actions) + Vercel (Hosting & Preview Deployments per PR) + Neon Database Branching</deployment_ci_cd>
+    <export_tools>html-to-image / jsPDF (Org Chart export) + SheetJS/xlsx (Excel import/export)</export_tools>
+  </tech_stack>
+
+  <domain_requirements>
+    <data_architecture>
+      1. Strictly decouple "Unit Nodes" (หน่วยงาน: บช., บก., กก., กลุ่มงาน) from "Positions" (อัตราตำแหน่ง) and "Personnel" (ตัวบุคคล) to accurately track Vacant (ตำแหน่งว่าง), Active, and Detached/Temporary Duty (ช่วยราชการ) statuses.
+      2. Support Thai Police Rank Hierarchy validation (ผบช. > รอง ผบช. > ผบก. > รอง ผบก. > ผกก. > รอง ผกก. > สว. > รอง สว. > ผบ.หมู่).
+    </data_architecture>
+
+    <core_features>
+      1. Interactive Drag & Drop Org Chart: Reassign sub-units or drag officers into vacant positions with real-time validation rules (e.g., warning if an officer's rank does not match the position's required rank).
+      2. Task Force Builder: Cross-division team assembly by filtering officers via skill tags (e.g., Digital Forensics, Crypto Tracing, OSINT, Malware Analysis) without altering their primary org structure.
+      3. Sandbox / Simulation Mode: Create "Draft" snapshots of the org chart to simulate annual transfers/rotations, compare Before vs. After manpower quotas, and commit changes to Production upon approval.
+      4. Manpower & Workload Dashboard: Visualize Authorized vs. Filled vs. Vacant quotas across บก.สอท. 1–5 alongside regional jurisdiction workload.
+      5. RBAC & Audit Log: Role-based access (Bureau Admin vs. Division Admin vs. Viewer) and immutable audit logs tracking every drag/drop mutation.
+    </core_features>
+  </domain_requirements>
+
+  <chain_of_thought_instructions>
+    Before writing any implementation code, think step-by-step inside a `<thinking>` block to design the system thoroughly:
+    
+    Step 1: Database Schema Design (Neon + Drizzle)
+    - Design normalized tables: `units`, `positions`, `officers`, `officer_skills`, `task_forces`, `task_force_members`, `simulation_drafts`, and `audit_logs`.
+    - Explain how Recursive CTEs will fetch the full CCIB tree efficiently.
+
+    Step 2: Drag-and-Drop State & Validation Logic
+    - Define how React Flow (org nodes) and @dnd-kit (personnel assignment) will synchronize with Optimistic UI updates and Server Actions.
+    - Define the rank-matching validation algorithm.
+
+    Step 3: Sandbox / Simulation Architecture
+    - Decide whether to store Sandbox states as JSONB snapshots in PostgreSQL or leverage Neon Database Branching, and justify the choice for multi-user concurrent drafts.
+
+    Step 4: GitHub + Vercel + Neon Workflow
+    - Outline the environment variable setup (`DATABASE_URL`), Drizzle migration pipeline (`drizzle-kit`), and Vercel Preview integration with Neon branches.
+  </chain_of_thought_instructions>
+
+  <output_format>
+    Provide your response in the following structured sections:
+    1. `<thinking>`: Your step-by-step architectural reasoning.
+    2. **System Architecture & Folder Structure**: Recommended Next.js App Router directory layout.
+    3. **Drizzle ORM Schema (`src/db/schema.ts`)**: Complete, production-ready TypeScript schema for Neon PostgreSQL.
+    4. **Seed Data Script (`src/db/seed.ts`)**: Realistic mock seed data covering บช.สอท. and all 7 Divisions (บก.อก., บก.ตอท., บก.สอท. 1–5) with sample positions and officers.
+    5. **Implementation Roadmap**: A 4-phase sprint plan for the dev team to execute via GitHub Issues/PRs.
+  </output_format>
+
+  <constraints>
+    - Use strict TypeScript (no `any` types).
+    - Ensure all UI labels support Thai language cleanly while keeping code, variable names, and database columns in English.
+    - Design for high security: never expose sensitive officer PII in client-side public bundles; use Next.js Server Actions / Route Handlers with RBAC checks.
+  </constraints>
+</prompt>
