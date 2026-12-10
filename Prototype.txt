@@ -1,0 +1,27 @@
+  <context>
+    We are developing a comprehensive Organization & Manpower Management Web Application for the Cyber Crime Investigation Bureau (CCIB / บช.สอท.) in Thailand.
+    The system must manage a hierarchical police command structure (7 Divisions: บก.อก., บก.ตอท., บก.สอท. 1–5, and their Sub-divisions/Groups) with interactive Drag-and-Drop capabilities, Task Force building, and Sandbox simulation for personnel rotation.
+  </context>
+
+<domain_requirements>
+    <data_architecture>
+      1. Strictly decouple "Unit Nodes" (หน่วยงาน: บช., บก., กก., กลุ่มงาน) from "Positions" (อัตราตำแหน่ง) and "Personnel" (ตัวบุคคล) to accurately track Vacant (ตำแหน่งว่าง), Active, and Detached/Temporary Duty (ช่วยราชการ) statuses.
+      2. Support Thai Police Rank Hierarchy validation (ผบช. > รอง ผบช. > ผบก. > รอง ผบก. > ผกก. > รอง ผกก. > สว. > รอง สว. > ผบ.หมู่).
+    </data_architecture>
+
+    <core_features>
+      1. Interactive Drag & Drop Org Chart: Reassign sub-units or drag officers into vacant positions with real-time validation rules (e.g., warning if an officer's rank does not match the position's required rank).
+      2. Task Force Builder: Cross-division team assembly by filtering officers via skill tags (e.g., Digital Forensics, Crypto Tracing, OSINT, Malware Analysis) without altering their primary org structure.
+      3. Sandbox / Simulation Mode: Create "Draft" snapshots of the org chart to simulate annual transfers/rotations, compare Before vs. After manpower quotas, and commit changes to Production upon approval.
+      4. Manpower & Workload Dashboard: Visualize Authorized vs. Filled vs. Vacant quotas across บก.สอท. 1–5 alongside regional jurisdiction workload.
+      5. RBAC & Audit Log: Role-based access (Bureau Admin vs. Division Admin vs. Viewer) and immutable audit logs tracking every drag/drop mutation.
+    </core_features>
+  </domain_requirements>
+
+แหล่งข้อมูล,ลิงก์เว็บไซต์ทางการ,ข้อมูลที่ได้เพื่อนำไปออกแบบฐานข้อมูล
+เว็บไซต์หลัก บช.สอท. (CCIB),https://ccib.go.th,"ผังโครงสร้างหน่วยงานล่าสุด, ทำเนียบผู้บังคับบัญชา, อำนาจหน้าที่, รายชื่อและที่ตั้ง บก.อก., บก.ตอท. และ บก.สอท. 1–5"
+ฐานข้อมูลราชกิจจานุเบกษา,https://ratchakitcha.soc.go.th,กฎกระทรวงและประกาศแบ่งส่วนราชการ (ใช้เป็นแหล่งอ้างอิงทางกฎหมายที่แม่นยำที่สุดสำหรับลำดับชั้น กก. และกลุ่มงานย่อย)
+ระบบเปิดเผยข้อมูลสาธารณะ (ITA / OIT),https://itas.nacc.go.th (หรือเมนู ITA บนหน้าเว็บ ccib.go.th),"เอกสารมาตรฐาน O1 (โครงสร้าง), O2 (ข้อมูลผู้บริหาร) และ O3 (อำนาจหน้าที่) ที่หน่วยงานรัฐต้องอัปเดตเป็นประจำทุกปีงบประมาณ"
+สำนักงานตำรวจแห่งชาติ (ตร.),https://www.royalthaipolice.go.th,โครงสร้างภาพรวมความเชื่อมโยงระหว่าง บช.สอท. กับ บช.ภ. 1–9 และ บช.น.
+สำนักงานกำลังพล (สกพ. ตร.),https://personnel.police.go.th,ข้อมูลกรอบอัตรากำลัง โครงสร้างชั้นยศ และระเบียบการแต่งตั้งโยกย้ายข้าราชการตำรวจ (ใช้กำหนด Validation Rules ตอนลากวาง)
+ระบบรับแจ้งความออนไลน์,https://thaipoliceonline.go.th,ข้อมูลการแบ่งเขตพื้นที่รับผิดชอบ (Jurisdiction) และประเภทคดีไซเบอร์ เพื่อนำไปผูกกับหน้า Dashboard ปริมาณงาน

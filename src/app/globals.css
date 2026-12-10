@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Official CCIB (ccib.go.th) Color System */
+  --color-ccib-navy: #273880;
+  --color-ccib-navy-dark: #1F2D66;
+  --color-ccib-navy-deep: #15204D;
+  --color-ccib-blue: #1C4587;
+  --color-ccib-slate: #526099;
+  --color-ccib-gold: #F1C232;
+  --color-ccib-gold-soft: #FEF7DC;
+  --color-ccib-cyan: #00BCD4;
+  --color-ccib-cyan-soft: #E0F7FA;
+  --color-ccib-charcoal: #212121;
+  --color-ccib-canvas: #F4F6FA;
+  --color-ccib-surface: #FFFFFF;
+  --color-ccib-muted-bg: #EBEBEB;
+  --color-ccib-border: #D8DFEC;
+
+  /* Official CCIB (ccib.go.th) Typography */
+  --font-sans: "Kanit", "PT Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-display: "PT Sans", "Kanit", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ccib-navy: #273880;
+  --ccib-navy-dark: #1F2D66;
+  --ccib-blue: #1C4587;
+  --ccib-slate: #526099;
+  --ccib-gold: #F1C232;
+  --ccib-cyan: #00BCD4;
+  --ccib-charcoal: #212121;
+  --ccib-canvas: #F4F6FA;
+  --ccib-surface: #FFFFFF;
+  --ccib-border: #D8DFEC;
+}
+
+html {
+  font-family: "Kanit", "PT Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #212121;
+  background-color: #F4F6FA;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: #F4F6FA;
+  color: #212121;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle institutional grid background for Interactive Org Chart canvas */
+.ccib-canvas-grid {
+  background-color: #F4F6FA;
+  background-image:
+    radial-gradient(circle, rgba(39, 56, 128, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(39, 56, 128, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(39, 56, 128, 0.42);
+}
+
+/* Mobile bottom bar safe area */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
