@@ -2,6 +2,10 @@
 
 ระบบต้นแบบ (Prototype) สำหรับบริหารจัดการโครงสร้างหน่วยงานและกำลังพล **กองบัญชาการตำรวจสืบสวนสอบสวนอาชญากรรมทางเทคโนโลยี (บช.สอท. / CCIB)** ออกแบบให้รองรับการใช้งานเต็มรูปแบบทั้งบน **Desktop, Tablet และ Mobile**
 
+**Live prototype:** https://ccib-org.vercel.app
+
+> ใช้เป็นต้นแบบ (Prototype) เท่านั้น: หน่วยงาน อัตราตำแหน่ง กำลังพล และ Audit Log ทั้งหมดเป็นข้อมูลจำลอง (Mock Data) ที่เก็บไว้ในหน่วยความจำของเบราว์เซอร์ จะรีเซ็ตเมื่อโหลดหน้าใหม่ และไม่มีการส่งข้อมูลไปยังเซิร์ฟเวอร์
+
 ## อัตลักษณ์สีและตัวอักษร (อ้างอิงเว็บไซต์ทางการ `https://ccib.go.th`)
 - **Primary Navy (`#273880`)** / **Deep Navy (`#1F2D66`)** / **Institutional Blue (`#1C4587`)**
 - **Official Police Gold (`#F1C232`)** — แถบขอบบนและสัญลักษณ์ผู้บังคับบัญชา/สถานะสำคัญ
@@ -21,6 +25,14 @@
 ## การเริ่มต้นใช้งาน (Local Development)
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # build แบบ production (ตรวจ type ไปพร้อมกัน)
+npm run typecheck  # ตรวจ TypeScript อย่างเดียว
 ```
 เปิดเบราว์เซอร์ที่ `http://localhost:3000` (รองรับ Responsive ตั้งแต่หน้าจอมือถือ 360px, Tablet 768px จนถึง Desktop 1440px+)
+
+## การ Deploy (Vercel)
+- Vercel project `ccib-org` เชื่อมต่อกับ repository นี้แล้ว
+- Push หรือ Merge เข้า `main` จะ Deploy ขึ้น Production: https://ccib-org.vercel.app
+- Push ไป branch อื่นหรือเปิด Pull Request จะได้ Preview Deployment (ต้องเข้าสู่ระบบ Vercel ก่อนเปิดดู)
+- ค่า Build กำหนดไว้ใน `vercel.json`: Framework *Next.js*, install `npm ci`, build `npm run build`
